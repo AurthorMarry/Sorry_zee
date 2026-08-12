@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zaira ❤️</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family: "Poppins", "Segoe UI", sans-serif;
+        color: #5b2437;
+        background:
+            radial-gradient(circle at 15% 15%, rgba(255,255,255,.9) 0 3%, transparent 4%),
+            radial-gradient(circle at 85% 20%, rgba(255,255,255,.65) 0 2%, transparent 3%),
+            linear-gradient(135deg, #ffd9e5, #fff0f5 45%, #ffc1d6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 15px;
+    }
+
+    .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -40px;
+        animation: floatUp linear infinite;
+        opacity: .6;
+        filter: drop-shadow(0 4px 8px rgba(180, 54, 94, .15));
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg) scale(.8); opacity: 0; }
+        15% { opacity: .65; }
+        100% { transform: translateY(-115vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    .card {
+        position: relative;
+        z-index: 2;
+        width: min(680px, 100%);
+        padding: 42px 30px 34px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,.7);
+        border-radius: 32px;
+        background: rgba(255,255,255,.58);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 25px 70px rgba(157, 42, 82, .18);
+        animation: appear .9s ease-out;
+    }
+
+    @keyframes appear {
+        from { opacity: 0; transform: translateY(25px) scale(.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .small {
+        font-size: 14px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #b54d70;
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(42px, 9vw, 72px);
+        color: #9d3158;
+        line-height: 1;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        color: #87445b;
+        margin-bottom: 28px;
+    }
+
+    .envelope {
+        width: 96px;
+        height: 76px;
+        margin: 0 auto 24px;
+        border-radius: 14px;
+        background: #ff86ad;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(205, 67, 111, .25);
+        transition: transform .25s ease;
+    }
+
+    .envelope:hover { transform: translateY(-5px) rotate(-2deg); }
+
+    .envelope::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #ffabc5;
+        clip-path: polygon(0 0, 50% 55%, 100% 0);
+        border-radius: 14px 14px 0 0;
+    }
+
+    .envelope span {
+        position: absolute;
+        font-size: 34px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -35%);
+    }
+
+    .message {
+        text-align: left;
+        font-size: 17px;
+        line-height: 1.85;
+        background: rgba(255,255,255,.58);
+        border-radius: 22px;
+        padding: 24px;
+        border: 1px solid rgba(214, 89, 127, .12);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+        margin-bottom: 24px;
+    }
+
+    .message p + p { margin-top: 15px; }
+
+    .highlight {
+        color: #a82f5b;
+        font-weight: 700;
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    button {
+        border: none;
+        padding: 13px 21px;
+        border-radius: 999px;
+        background: #c94d79;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(180, 57, 98, .22);
+        transition: .2s ease;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        background: #b83c68;
+    }
+
+    button.secondary {
+        background: rgba(255,255,255,.8);
+        color: #a2345c;
+        border: 1px solid #efb0c3;
+    }
+
+    .footer {
+        margin-top: 25px;
+        font-family: Georgia, serif;
+        font-size: 18px;
+        color: #9d3158;
+    }
+
+    .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(91, 36, 55, .38);
+        backdrop-filter: blur(8px);
+    }
+
+    .modal.show { display: flex; animation: fade .25s ease; }
+
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-box {
+        max-width: 480px;
+        width: 100%;
+        padding: 34px 28px;
+        border-radius: 28px;
+        text-align: center;
+        background: #fff7fa;
+        box-shadow: 0 30px 80px rgba(91,36,55,.3);
+        animation: pop .35s cubic-bezier(.2,.8,.2,1);
+    }
+
+    @keyframes pop {
+        from { transform: scale(.75) translateY(20px); opacity: 0; }
+        to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-box .emoji { font-size: 48px; margin-bottom: 12px; }
+    .modal-box h2 { color: #9d3158; margin-bottom: 12px; font-family: Georgia, serif; }
+    .modal-box p { line-height: 1.7; color: #704054; margin-bottom: 20px; }
+
+    .signature {
+        margin-top: 16px;
+        font-family: Georgia, serif;
+        font-style: italic;
+        color: #a43b61;
+    }
+
+    .sparkle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 20;
+        animation: sparkle .8s ease-out forwards;
+    }
+
+    @keyframes sparkle {
+        0% { transform: translate(0,0) scale(1); opacity: 1; }
+        100% { transform: translate(var(--x), var(--y)) scale(.2); opacity: 0; }
+    }
+
+    @media (max-width: 500px) {
+        .card { padding: 34px 18px 28px; border-radius: 25px; }
+        .message { font-size: 16px; padding: 19px; }
+    }
+</style>
+</head>
+
+<body>
+<div class="hearts" id="hearts"></div>
+
+<main class="card">
+    <div class="small">A little something from my heart</div>
+    <h1>I'm Sorry, Zaira ❤️</h1>
+    <div class="subtitle">Some things are better said from the heart.</div>
+
+    <div class="envelope" onclick="openModal('letter')">
+        <span>💌</span>
+    </div>
+
+    <section class="message">
+        <p>
+            Zaira, I’m genuinely <span class="highlight">really sorry</span>.
+            I’ve been regretting it ever since, and honestly, I know there’s
+            no one to blame for what happened except me.
+        </p>
+
+        <p>
+            I know I messed up, and I hate that I disappointed you today.
+            I’m not trying to justify it or make any excuses — I just want
+            you to know that I’m truly sorry <span class="highlight">from the bottom of my heart</span>.
+        </p>
+
+        <p>
+            I really wish I could go back and do things differently.
+            I know saying sorry cannot change what happened, but I hope
+            you can feel how genuinely I mean it. 🥺❤️
+        </p>
+
+        <div class="signature">— Someone who really didn't want to disappoint you ❤️</div>
+    </section>
+
+    <div class="buttons">
+        <button onclick="openModal('heart')">💗 One more thing</button>
+        <button class="secondary" onclick="openModal('promise')">🥺 Click here</button>
+    </div>
+
+    <div class="footer">No excuses. Just a heartfelt sorry. ❤️</div>
+</main>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+    <div class="modal-box">
+        <div class="emoji" id="modalEmoji">❤️</div>
+        <h2 id="modalTitle">One more thing...</h2>
+        <p id="modalText"></p>
+        <button onclick="closeModal()">Okay ❤️</button>
+    </div>
+</div>
+
+<script>
+    // Floating hearts
+    const hearts = document.getElementById("hearts");
+    const heartSymbols = ["❤️", "💕", "💗", "💖", "🌸", "✨"];
+
+    for (let i = 0; i < 24; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (14 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (7 + Math.random() * 8) + "s";
+        heart.style.animationDelay = (-Math.random() * 12) + "s";
+        hearts.appendChild(heart);
+    }
+
+    const modal = document.getElementById("modal");
+    const modalEmoji = document.getElementById("modalEmoji");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+
+    function openModal(type) {
+        if (type === "letter") {
+            modalEmoji.textContent = "💌";
+            modalTitle.textContent = "From my heart...";
+            modalText.textContent =
+                "I know I can’t undo today, and I don’t want to hide behind excuses. " +
+                "I made a mistake, I regret it, and I’m genuinely sorry. " +
+                "You matter to me, and the last thing I ever wanted was to make you feel disappointed. ❤️";
+        }
+
+        if (type === "heart") {
+            modalEmoji.textContent = "🥺❤️";
+            modalTitle.textContent = "Just so you know...";
+            modalText.textContent =
+                "This isn't a sorry because I have to say it. " +
+                "It’s a sorry because I actually mean it. " +
+                "I wish I could change the moment, but since I can't, all I can do is sincerely apologize.";
+        }
+
+        if (type === "promise") {
+            modalEmoji.textContent = "🤞🏻";
+            modalTitle.textContent = "One little promise";
+            modalText.textContent =
+                "I’ll be more careful with your time and with the moments we plan together. " +
+                "Not because you asked me to — but because you deserve that much from me. ❤️";
+        }
+
+        modal.classList.add("show");
+        createSparkles();
+    }
+
+    function closeModal() {
+        modal.classList.remove("show");
+    }
+
+    function closeOutside(event) {
+        if (event.target === modal) closeModal();
+    }
+
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeModal();
+    });
+
+    function createSparkles() {
+        for (let i = 0; i < 18; i++) {
+            const s = document.createElement("div");
+            s.className = "sparkle";
+            s.textContent = ["✨", "💕", "❤️"][Math.floor(Math.random() * 3)];
+            s.style.left = "50%";
+            s.style.top = "50%";
+            s.style.setProperty("--x", (Math.random() * 300 - 150) + "px");
+            s.style.setProperty("--y", (Math.random() * 300 - 150) + "px");
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 850);
+        }
+    }
+</script>
+</body>
+</html>
